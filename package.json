@@ -12,7 +12,7 @@
 		"replace-in-file": "^8.4.0"
 	},
 	"name": "patterns-docs",
-	"version": "2.0.1",
+	"version": "2.0.1.1",
 	"description": "WP Block Theme Boilerplate - WordPress Starter Theme",
 	"author": "codersantosh",
 	"license": "GPL-2.0-or-later",
@@ -22,7 +22,7 @@
 		"build:adminNotice": "wp-scripts build src/notice.js --output-path=build/admin/notice",
 		"build:editor": "wp-scripts build src/editor.js --output-path=build/admin/editor",
 		"build:public": "wp-scripts build src/public.js --output-path=build/public",
-		"build": "npm-run-all build:adminInfo build:adminNotice build:editor build:public",
+		"build": "node .bin/build.js",
 		"start:adminInfo": "wp-scripts start src/info.js --output-path=build/admin/info",
 		"start:adminNotice": "wp-scripts start src/notice.js --output-path=build/admin/notice",
 		"start:editor": "wp-scripts start src/editor.js --output-path=build/admin/editor",
@@ -30,7 +30,7 @@
 		"start": "npm-run-all --parallel start:adminInfo start:adminNotice start:editor start:public",
 		"packages-update": "wp-scripts packages-update",
 		"makepot": "wp i18n make-pot . languages/patterns-docs.pot --skip-js --exclude=src,vendor,node_modules,build,deploy --merge=languages/js.pot",
-		"deploy": "npm-run-all build makepot deploy:bundle",
+		"deploy": "npm run build && npm run makepot && npm run deploy:bundle",
 		"initial-rename": "node .bin/initial-rename.js",
 		"deploy:bundle": "node .bin/deploy.js",
 		"lint-js": "wp-scripts lint-js src/"
